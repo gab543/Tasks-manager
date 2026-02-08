@@ -1,0 +1,45 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+h1 {
+    text-align: center;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin: 10px;
+}
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #f5f5f5;
+}
+
+h1, h2 {
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+input, button {
+    margin-bottom: 10px;
+    padding: 10px;
+}
+
+a {
+    text-align: center;
+    margin: 10px 0;
+}
+
+div {
+    background: white;
+    margin: 10px;
+    padding: 10px;
+}
