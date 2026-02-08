@@ -1,41 +1,52 @@
 <?php
-class UserController
+require 'models/task.php';
+
+
+function dashboard()
 {
-    public static function account($pdo)
-    {
-        if (!isset($_SESSION['user'])) {
-            header('Location: ?page=login');
-            exit;
-        }
-
-        $doneCount = Task::countDone($pdo, $_SESSION['user']['id']);
-        require '../views/pages/account.php';
-    }
-
-    public static function ranking($pdo)
-    {
-        if (!isset($_SESSION['user'])) {
-            header('Location: ?page=login');
-            exit;
-        }
-
-        $users = User::ranking($pdo);
-        require '../views/pages/ranking.php';
-    }
-}
-public static function delete($pdo)
-{
+    global $pdo;
     if (!isset($_SESSION['user'])) {
-        header('Location: ?page=login');
+        header('Location: index.php?page=login');
         exit;
     }
 
-    $sql = "DELETE FROM user WHERE id = ?";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$_SESSION['user']['id']]);
+    $error = null;
+    $success = null;
 
-    session_destroy();
-    header('Location: ?page=home');
-    exit;
+    try {
+        $tasks = getTasks($pdo, $_SESSION['user']['id']);
+    } catch (PDOException $e) {
+        error_log("Dashboard error: " . $e->getMessage());
+        $error = "Erreur de base de données lors de la récupération des tâches";
+        $tasks = [];
+    } catch (Exception $e) {
+        error_log("Dashboard error: " . $e->getMessage());
+        $error = $e->getMessage();
+        $tasks = [];
+    }
+
+    // Handle error and success messages from URL parameters
+    if (isset($_GET['error'])) {
+        $error = urldecode($_GET['error']);
+    }
+
+    if (isset($_GET['success'])) {
+        $success = $_GET['success'];
+        switch ($success) {
+            case 'task_created':
+                $success = "Tâche créée avec succès !";
+                break;
+            case 'task_deleted':
+                $success = "Tâche supprimée avec succès !";
+                break;
+            case 'task_completed':
+                $success = "Tâche terminée avec succès !";
+                break;
+            case 'task_updated':
+                $success = "Tâche mise à jour avec succès !";
+                break;
+        }
+    }
+
+    require 'views/dashboard.phtml';
 }
-

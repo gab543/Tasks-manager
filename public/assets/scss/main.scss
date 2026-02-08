@@ -1,0 +1,487 @@
+// ==========================================
+// Variables
+// ==========================================
+
+$primary-color: #007bff;
+$primary-hover: #0056b3;
+$secondary-color: #6c757d;
+$secondary-hover: #5a6268;
+$success-color: #28a745;
+$success-hover: #218838;
+$danger-color: #dc3545;
+$danger-hover: #c82333;
+$warning-color: #ffc107;
+$warning-text: #856404;
+$info-color: #17a2b8;
+$text-color: #333;
+$text-muted: #666;
+$border-color: #ddd;
+$background-light: #f8f9fa;
+$background-lighter: #f5f5f5;
+$white: #fff;
+
+$alert-error-bg: #f8d7da;
+$alert-error-border: #f5c6cb;
+$alert-error-text: #721c24;
+$alert-success-bg: #d4edda;
+$alert-success-border: #c3e6cb;
+$alert-success-text: #155724;
+
+$gold: #ffd700;
+$silver: #c0c0c0;
+$bronze: #cd7f32;
+
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-pill: 12px;
+
+$spacing-xs: 5px;
+$spacing-sm: 8px;
+$spacing-md: 10px;
+$spacing-lg: 15px;
+$spacing-xl: 20px;
+$spacing-2xl: 30px;
+$spacing-3xl: 40px;
+
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 36px;
+
+$transition-base: 0.3s ease;
+
+// ==========================================
+// Base Styles
+// ==========================================
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: $text-color;
+    background: $background-light;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: $spacing-xl;
+}
+
+h1, h2, h3 {
+    color: $text-color;
+    margin-bottom: $spacing-md;
+}
+
+a {
+    color: $primary-color;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+// ==========================================
+// Alerts
+// ==========================================
+
+.alert {
+    padding: $spacing-lg;
+    margin-bottom: $spacing-xl;
+    border-radius: $border-radius-sm;
+    font-weight: 500;
+}
+
+.alert-error {
+    background: $alert-error-bg;
+    color: $alert-error-text;
+    border: 1px solid $alert-error-border;
+}
+
+.alert-success {
+    background: $alert-success-bg;
+    color: $alert-success-text;
+    border: 1px solid $alert-success-border;
+}
+
+// ==========================================
+// Forms
+// ==========================================
+
+.form-group {
+    margin-bottom: $spacing-lg;
+
+    label {
+        display: block;
+        margin-bottom: $spacing-xs;
+        font-weight: 500;
+        color: $text-color;
+        margin-right: $spacing-xl;
+        cursor: pointer;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: $spacing-md;
+        border: 1px solid $border-color;
+        border-radius: $border-radius-sm;
+        font-size: $font-size-base;
+        box-sizing: border-box;
+
+        &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+    }
+
+    input[type="checkbox"] {
+        margin-right: $spacing-sm;
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-xl;
+}
+
+// ==========================================
+// Buttons
+// ==========================================
+
+.btn {
+    padding: $spacing-md $spacing-xl;
+    border-radius: $border-radius-sm;
+    text-decoration: none;
+    font-size: $font-size-base;
+    transition: all $transition-base;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+.btn-primary {
+    background: $primary-color;
+    color: $white;
+
+    &:hover {
+        background: $primary-hover;
+    }
+}
+
+.btn-secondary {
+    background: $secondary-color;
+    color: $white;
+
+    &:hover {
+        background: $secondary-hover;
+    }
+}
+
+.btn-danger {
+    background: $danger-color;
+    color: $white;
+
+    &:hover {
+        background: $danger-hover;
+    }
+}
+
+.btn-success {
+    background: $success-color;
+    color: $white;
+
+    &:hover {
+        background: $success-hover;
+    }
+}
+
+.btn-edit {
+    background: $primary-color;
+    color: $white;
+
+    &:hover {
+        background: $primary-hover;
+    }
+}
+
+.btn-delete {
+    background: $danger-color;
+    color: $white;
+
+    &:hover {
+        background: $danger-hover;
+    }
+}
+
+.btn-done {
+    background: $success-color;
+    color: $white;
+
+    &:hover {
+        background: $success-hover;
+    }
+}
+
+.btn-large {
+    padding: $spacing-lg 40px;
+    font-size: $font-size-md;
+    border-radius: $border-radius-md;
+    text-decoration: none;
+    display: inline-block;
+    transition: all $transition-base;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    }
+}
+
+// ==========================================
+// Badges
+// ==========================================
+
+.badge {
+    padding: 4px $spacing-md;
+    border-radius: $border-radius-pill;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-urgent {
+    background: $warning-color;
+    color: $warning-text;
+}
+
+.badge-important {
+    background: $info-color;
+    color: $white;
+}
+
+// ==========================================
+// Home Page
+// ==========================================
+
+.home-container {
+    max-width: 600px;
+    margin: 50px auto;
+    text-align: center;
+    padding: $spacing-3xl;
+
+    h1 {
+        color: $text-color;
+        margin-bottom: $spacing-md;
+        font-size: $font-size-xl;
+    }
+}
+
+.home-description {
+    color: $text-muted;
+    font-size: $font-size-lg;
+    margin-bottom: $spacing-3xl;
+}
+
+.home-actions {
+    display: flex;
+    gap: $spacing-xl;
+    justify-content: center;
+}
+
+// ==========================================
+// Dashboard
+// ==========================================
+
+.user-info {
+    background: $background-light;
+    padding: $spacing-lg;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-xl;
+
+    p {
+        margin: $spacing-xs 0;
+        color: $text-color;
+    }
+}
+
+.task-form {
+    background: $background-light;
+    padding: $spacing-lg;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-xl;
+}
+
+.no-tasks {
+    color: $text-muted;
+    font-style: italic;
+    padding: $spacing-xl;
+    text-align: center;
+    background: $background-light;
+    border-radius: $border-radius-md;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-md;
+    background: $background-lighter;
+    border-radius: $border-radius-md;
+    border-left: 4px solid $border-color;
+
+    &.urgent-important {
+        border-left-color: $danger-color;
+    }
+
+    &.urgent {
+        border-left-color: $warning-color;
+    }
+
+    &.important {
+        border-left-color: $info-color;
+    }
+}
+
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    flex: 1;
+}
+
+.task-title {
+    font-weight: 600;
+    font-size: $font-size-md;
+    color: $text-color;
+}
+
+.task-badges {
+    display: flex;
+    gap: $spacing-sm;
+}
+
+.task-actions {
+    display: flex;
+    gap: $spacing-md;
+}
+
+.dashboard-footer {
+    margin-top: $spacing-2xl;
+    padding-top: $spacing-xl;
+    border-top: 1px solid $border-color;
+    display: flex;
+    gap: $spacing-md;
+}
+
+// ==========================================
+// Ranking
+// ==========================================
+
+.ranking-container {
+    background: $background-light;
+    padding: $spacing-xl;
+    border-radius: $border-radius-md;
+    margin-bottom: $spacing-xl;
+}
+
+.ranking-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ranking-item {
+    display: flex;
+    align-items: center;
+    padding: 12px $spacing-lg;
+    margin-bottom: $spacing-md;
+    background: $white;
+    border-radius: 6px;
+    border-left: 4px solid $primary-color;
+
+    &:nth-child(1) {
+        border-left-color: $gold;
+        background: linear-gradient(to right, #fff9e6, $white);
+    }
+
+    &:nth-child(2) {
+        border-left-color: $silver;
+        background: linear-gradient(to right, $background-lighter, $white);
+    }
+
+    &:nth-child(3) {
+        border-left-color: $bronze;
+        background: linear-gradient(to right, #fff5e6, $white);
+    }
+}
+
+.ranking-position {
+    font-weight: bold;
+    font-size: $font-size-lg;
+    color: $primary-color;
+    width: 40px;
+    text-align: center;
+
+    .ranking-item:nth-child(1) & {
+        color: $gold;
+    }
+
+    .ranking-item:nth-child(2) & {
+        color: $silver;
+    }
+
+    .ranking-item:nth-child(3) & {
+        color: $bronze;
+    }
+}
+
+.ranking-username {
+    flex: 1;
+    font-weight: 600;
+    color: $text-color;
+}
+
+.ranking-total {
+    color: $text-muted;
+    font-size: $font-size-base;
+}
+
+// ==========================================
+// Utility Classes
+// ==========================================
+
+p {
+    margin-top: $spacing-lg;
+    color: $text-muted;
+
+    a {
+        color: $primary-color;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
